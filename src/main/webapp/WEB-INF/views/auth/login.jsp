@@ -8,8 +8,6 @@
     <body>
         <h1>로그인</h1>
 
-        <%-- #5 --%>
-
         <%-- 리다이렉트 안내 메시지 --%>
         <c:if test="${param.redirect == 'true'}">
             <p style="color: blue;">로그인이 필요한 페이지입니다. 로그인 후 이동합니다.</p>

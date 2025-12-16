@@ -29,7 +29,6 @@ public class MemoController {
         return "memo/list";
     }
 
-    // #1
     @GetMapping("/{id}")
     public String detail(
             @PathVariable Long id,
@@ -47,7 +46,6 @@ public class MemoController {
         return "memo/detail";
     }
 
-    // #2
     @GetMapping("/new")
     // import org.springframework.security.core.Authentication;
     public String createForm(Authentication authentication, Model model) {

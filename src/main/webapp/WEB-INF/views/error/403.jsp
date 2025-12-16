@@ -9,7 +9,6 @@
 <body>
 <h1>403 - 접근이 거부되었습니다</h1>
 
-<%-- #4 --%>
 <p style="color: red;">${errorMessage}</p>
 
 <sec:authorize access="isAuthenticated()">

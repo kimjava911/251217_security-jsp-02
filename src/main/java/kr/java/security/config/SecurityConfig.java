@@ -53,7 +53,6 @@ public class SecurityConfig {
                     .deleteCookies("JSESSIONID")
                     .permitAll()
             )
-            // #1-3
             .exceptionHandling(ex -> ex
                     // 인증되지 않은 사용자가 보호된 리소스 접근 시
                     .authenticationEntryPoint(authenticationEntryPoint())
@@ -65,7 +64,6 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // #1-1
     @Bean
     public AuthenticationEntryPoint authenticationEntryPoint() {
         return (request, response, authException) -> {
@@ -81,7 +79,6 @@ public class SecurityConfig {
         };
     }
 
-    // #1-2
     @Bean
     public AccessDeniedHandler accessDeniedHandler() {
         return (request, response, accessDeniedException) -> {
@@ -91,7 +88,6 @@ public class SecurityConfig {
         };
     }
 
-    // #2
     @Bean
     public AuthenticationFailureHandler authenticationFailureHandler() {
         return (request, response, exception) -> {

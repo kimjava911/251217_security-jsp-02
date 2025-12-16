@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/error")
 public class ErrorController {
 
-    // #3
     @PostMapping("/403")
     public String forbidden(@RequestAttribute(name = "errorMessage", required = false) String errorMessage, Model model) {
         if (errorMessage == null) {
