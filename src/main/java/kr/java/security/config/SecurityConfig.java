@@ -1,6 +1,8 @@
 package kr.java.security.config;
 
 import jakarta.servlet.DispatcherType;
+import kr.java.security.service.CustomOAuth2UserService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.BadCredentialsException;
@@ -22,7 +24,11 @@ import java.nio.charset.StandardCharsets;
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
+@RequiredArgsConstructor // #5-1
 public class SecurityConfig {
+
+    // #5-2
+    private final CustomOAuth2UserService customOAuth2UserService;
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -44,6 +50,18 @@ public class SecurityConfig {
                     .defaultSuccessUrl("/", true)
                     .failureUrl("/auth/login?error=true")
                     .permitAll()
+            )
+
+            // #5-3
+            // OAuth2 로그인 설정
+            .oauth2Login(oauth2 -> oauth2
+                    .loginPage("/auth/login")  // 폼 로그인과 같은 페이지 사용
+                    .defaultSuccessUrl("/", true)
+                    .failureUrl("/auth/login?error=oauth")
+                    // 사용자 정보를 처리할 서비스 등록
+                    .userInfoEndpoint(userInfo -> userInfo
+                            .userService(customOAuth2UserService)
+                    )
             )
 
             .logout(logout -> logout
