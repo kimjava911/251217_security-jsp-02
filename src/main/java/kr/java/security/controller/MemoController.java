@@ -64,6 +64,12 @@ public class MemoController {
         return "memo/edit";
     }
 
+    // #3
+    private String getAuthorName(Long authorId) {
+        return memoService.getMemo(authorId).getAuthor().getUsername();
+    }
+
+    // #4
     @PostMapping("/{id}/edit")
     public String update(
             @PathVariable Long id,
@@ -76,7 +82,7 @@ public class MemoController {
         if (success) {
             return "redirect:/memo/" + id;
         } else {
-            return "redirect:/memo";  // 권한 없으면 목록으로
+            return "redirect:/memo";
         }
     }
 
