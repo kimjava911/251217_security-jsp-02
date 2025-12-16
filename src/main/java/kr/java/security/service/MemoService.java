@@ -5,6 +5,7 @@ import kr.java.security.model.entity.UserAccount;
 import kr.java.security.model.repository.MemoRepository;
 import kr.java.security.model.repository.UserAccountRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -44,29 +45,21 @@ public class MemoService {
         return memoRepository.save(memo);
     }
 
+    // #8
     @Transactional
-    public boolean updateMemo(Long id, String title, String content, String username) {
+    @PreAuthorize("#username == authentication.name")
+    public void updateMemo(
+            Long id, String title, String content, String username) {
         Memo memo = getMemo(id);
-
-        // 본인 글인지 확인
-        if (!memo.getAuthor().getUsername().equals(username)) {
-            return false;
-        }
-
         memo.setTitle(title);
         memo.setContent(content);
-        return true;
     }
 
+    // #9
     @Transactional
-    public boolean deleteMemo(Long id, String username) {
+    @PreAuthorize("#username == principal.username or hasRole('ADMIN')")
+    public void deleteMemo(Long id, String username) {
         Memo memo = getMemo(id);
-
-        if (!memo.getAuthor().getUsername().equals(username)) {
-            return false;
-        }
-
         memoRepository.delete(memo);
-        return true;
     }
 }
