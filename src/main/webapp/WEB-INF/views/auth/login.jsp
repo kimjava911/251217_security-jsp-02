@@ -8,12 +8,35 @@
     <body>
         <h1>로그인</h1>
 
-        <c:if test="${not empty errorMessage}">
-            <p style="color: red;">${errorMessage}</p>
+        <%-- #5 --%>
+
+        <%-- 리다이렉트 안내 메시지 --%>
+        <c:if test="${param.redirect == 'true'}">
+            <p style="color: blue;">로그인이 필요한 페이지입니다. 로그인 후 이동합니다.</p>
         </c:if>
 
-        <c:if test="${not empty logoutMessage}">
-            <p style="color: green;">${logoutMessage}</p>
+        <%-- 에러 메시지 (커스텀 메시지 또는 기본 메시지) --%>
+        <c:if test="${param.error == 'true'}">
+            <p style="color: red;">
+                <c:choose>
+                    <c:when test="${not empty param.message}">
+                        ${param.message}
+                    </c:when>
+                    <c:otherwise>
+                        아이디 또는 비밀번호가 올바르지 않습니다.
+                    </c:otherwise>
+                </c:choose>
+            </p>
+        </c:if>
+
+        <%-- 회원가입 성공 메시지 --%>
+        <c:if test="${param.signup == 'success'}">
+            <p style="color: green;">회원가입이 완료되었습니다. 로그인해주세요.</p>
+        </c:if>
+
+        <%-- 로그아웃 메시지 --%>
+        <c:if test="${param.logout != null}">
+            <p style="color: green;">로그아웃되었습니다.</p>
         </c:if>
 
         <form action="<c:url value="/auth/login" />" method="post">
