@@ -65,8 +65,8 @@ public class MemoController {
     }
 
     // #3
-    private String getAuthorName(Long authorId) {
-        return memoService.getMemo(authorId).getAuthor().getUsername();
+    private String getAuthorName(Long memoId) {
+        return memoService.getMemo(memoId).getAuthor().getUsername();
     }
 
     // #4
@@ -74,21 +74,16 @@ public class MemoController {
     public String update(
             @PathVariable Long id,
             @RequestParam String title,
-            @RequestParam String content,
-            Principal principal) {
+            @RequestParam String content) {
 
-        boolean success = memoService.updateMemo(id, title, content, principal.getName());
-
-        if (success) {
-            return "redirect:/memo/" + id;
-        } else {
-            return "redirect:/memo";
-        }
+        memoService.updateMemo(id, title, content, getAuthorName(id));
+        return "redirect:/memo/" + id;
     }
 
+    // #5
     @PostMapping("/{id}/delete")
-    public String delete(@PathVariable Long id, Principal principal) {
-        memoService.deleteMemo(id, principal.getName());
+    public String delete(@PathVariable Long id) {
+        memoService.deleteMemo(id, getAuthorName(id));
         return "redirect:/memo";
     }
 }
