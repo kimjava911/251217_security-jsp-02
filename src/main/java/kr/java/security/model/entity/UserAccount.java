@@ -28,16 +28,13 @@ public class UserAccount extends BaseEntity {
         this.password = password;
         this.role = role;
         this.enabled = true;
-        // #2-1
         this.provider = "local";  // 일반 가입 사용자
     }
 
-    // #2
     // OAuth2 관련 필드
     private String provider;      // "local", "github", "google" 등
     private String providerId;    // OAuth2 제공자에서의 사용자 ID
 
-    // #2-2
     // OAuth2 회원가입용 생성자
     public UserAccount(String username, String role, String provider, String providerId) {
         this.username = username;

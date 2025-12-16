@@ -20,7 +20,6 @@ spring:
       name: user
       password: mypassword
 
-    # #1
     oauth2:
       client:
         registration:
@@ -33,7 +32,17 @@ spring:
             client-id: {}      # GitHub에서 발급받은 Client ID
             client-secret: {}  # GitHub에서 발급받은 Client Secret
             scope: read:user, user:email       # 요청할 권한 범위
-
+          # #1
+          # https://console.cloud.google.com/
+          # API 및 서비스 -> OAuth 동의 화면 -> 프로젝트 만들기 > 시작하기 > 대상 - 외부
+          # 클라이언트 > 클라이언트 만들기
+          # 승인된 리디렉션 URI : http://localhost:8080/login/oauth2/code/google
+          # 데이터 액세스 > 범위 추가 또는 삭제 > .../auth/userinfo.email, .../auth/userinfo.profile
+          # 대상 > 게시 상태 > 앱 게시 > 프로덕션 단계
+          google:
+            client-id: {}.apps.googleusercontent.com
+            client-secret: {}
+            scope: email, profile
 logging:
   level:
     org.springframework.security.web.csrf: TRACE

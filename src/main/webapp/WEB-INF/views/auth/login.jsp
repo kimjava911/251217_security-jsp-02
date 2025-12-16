@@ -53,7 +53,6 @@
             <button>로그인</button>
         </form>
 
-        <%-- #6 --%>
         <%-- 소셜 로그인 버튼 --%>
         <h2>소셜 로그인</h2>
         <p>
@@ -62,7 +61,11 @@
                 Spring Security가 자동으로 이 URL을 처리합니다.
             --%>
             <a href="<c:url value="/oauth2/authorization/github" />">
-                <button type="button">GitHub으로 로그인</button>
+                <button>GitHub으로 로그인</button>
+            </a>
+            <%-- #3 --%>
+            <a href="<c:url value="/oauth2/authorization/google" />">
+                <button>Google으로 로그인</button>
             </a>
         </p>
 

@@ -24,10 +24,9 @@ import java.nio.charset.StandardCharsets;
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
-@RequiredArgsConstructor // #5-1
+@RequiredArgsConstructor
 public class SecurityConfig {
 
-    // #5-2
     private final CustomOAuth2UserService customOAuth2UserService;
 
     @Bean
@@ -52,7 +51,6 @@ public class SecurityConfig {
                     .permitAll()
             )
 
-            // #5-3
             // OAuth2 로그인 설정
             .oauth2Login(oauth2 -> oauth2
                     .loginPage("/auth/login")  // 폼 로그인과 같은 페이지 사용

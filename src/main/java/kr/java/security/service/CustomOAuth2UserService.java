@@ -13,7 +13,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-// #4
 @Service
 @RequiredArgsConstructor
 public class CustomOAuth2UserService extends DefaultOAuth2UserService {
@@ -31,6 +30,8 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
         // 3. 제공자별 사용자 정보 추출
         String providerId;
         String name;
+        String nameAttributeKey; // #2-1
+
 
         if ("github".equals(provider)) {
 //            System.out.println(oauth2User.getAttributes());
@@ -41,6 +42,12 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
             providerId = String.valueOf(idAttribute);  // Integer → String 변환
 
             name = oauth2User.getAttribute("login");  // GitHub 사용자명
+            nameAttributeKey = "id"; // #2-2
+            // #2-3
+        } else if ("google".equals(provider)) {
+            providerId = oauth2User.getAttribute("sub");
+            name = oauth2User.getAttribute("name");
+            nameAttributeKey = "sub";
         } else {
             throw new OAuth2AuthenticationException("지원하지 않는 로그인 제공자입니다: " + provider);
         }
@@ -55,7 +62,8 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
         return new DefaultOAuth2User(
                 List.of(new SimpleGrantedAuthority(user.getRole())),
                 oauth2User.getAttributes(),
-                "id"  // GitHub의 경우 id가 name attribute
+                // #2-4
+                nameAttributeKey
         );
     }
 
