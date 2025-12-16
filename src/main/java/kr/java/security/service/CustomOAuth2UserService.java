@@ -1,17 +1,16 @@
 package kr.java.security.service;
 
+import kr.java.security.model.entity.CustomOAuth2User;
 import kr.java.security.model.entity.UserAccount;
 import kr.java.security.model.repository.UserAccountRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.client.userinfo.DefaultOAuth2UserService;
 import org.springframework.security.oauth2.client.userinfo.OAuth2UserRequest;
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
-import org.springframework.security.oauth2.core.user.DefaultOAuth2User;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -30,8 +29,6 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
         // 3. 제공자별 사용자 정보 추출
         String providerId;
         String name;
-        String nameAttributeKey; // #2-1
-
 
         if ("github".equals(provider)) {
 //            System.out.println(oauth2User.getAttributes());
@@ -42,12 +39,28 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
             providerId = String.valueOf(idAttribute);  // Integer → String 변환
 
             name = oauth2User.getAttribute("login");  // GitHub 사용자명
-            nameAttributeKey = "id"; // #2-2
-            // #2-3
+        // #2
         } else if ("google".equals(provider)) {
             providerId = oauth2User.getAttribute("sub");
             name = oauth2User.getAttribute("name");
-            nameAttributeKey = "sub";
+        // #5
+        } else if ("kakao".equals(provider)) {
+            Object idAttribute = oauth2User.getAttribute("id");
+            providerId = String.valueOf(idAttribute);
+
+            // 중첩된 구조에서 정보 추출
+            Map<String, Object> kakaoAccount = oauth2User.getAttribute("kakao_account");
+            if (kakaoAccount != null) {
+                // profile 내부에서 nickname 추출
+                Map<String, Object> profile = (Map<String, Object>) kakaoAccount.get("profile");
+                if (profile != null) {
+                    name = (String) profile.get("nickname");
+                } else {
+                    name = "kakao_" + providerId;
+                }
+            } else {
+                name = "kakao_" + providerId;
+            }
         } else {
             throw new OAuth2AuthenticationException("지원하지 않는 로그인 제공자입니다: " + provider);
         }
@@ -58,12 +71,11 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
                 .orElseGet(() -> createOAuth2User(provider, providerId, name));
 
         // 5. Spring Security가 사용할 OAuth2User 반환
-        // DefaultOAuth2User에 우리 시스템의 권한 정보를 담아 반환
-        return new DefaultOAuth2User(
-                List.of(new SimpleGrantedAuthority(user.getRole())),
-                oauth2User.getAttributes(),
-                // #2-4
-                nameAttributeKey
+        return new CustomOAuth2User(
+                user.getId(),
+                oauth2User,
+                user.getRole(),
+                provider
         );
     }
 

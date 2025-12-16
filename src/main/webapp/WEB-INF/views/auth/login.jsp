@@ -61,11 +61,15 @@
                 Spring Security가 자동으로 이 URL을 처리합니다.
             --%>
             <a href="<c:url value="/oauth2/authorization/github" />">
-                <button>GitHub으로 로그인</button>
+                <button>GitHub로 로그인</button>
             </a>
             <%-- #3 --%>
             <a href="<c:url value="/oauth2/authorization/google" />">
                 <button>Google으로 로그인</button>
+            </a>
+            <%-- #6 --%>
+            <a href="<c:url value="/oauth2/authorization/kakao" />">
+                <button>Kakao로 로그인</button>
             </a>
         </p>
 

@@ -43,6 +43,28 @@ spring:
             client-id: {}.apps.googleusercontent.com
             client-secret: {}
             scope: email, profile
+          # #4
+          # https://developers.kakao.com/
+          # 앱 > 앱 생성 > 카카오 로그인 > 일반 - 사용 설정
+          # 동의항목 > 개인정보 > 닉네임
+          # 앱 > 플랫폼 키 > REST API 키 (client-id)
+          # 클라이언트 시크릿 - 카카오 로그인 (client-secret)
+          # 카카오 로그인 리다이렉트 URI : http://localhost:8080/login/oauth2/code/kakao
+          kakao:
+            client-id: { }
+            client-secret: { }
+            client-authentication-method: client_secret_post  # Kakao 요구사항
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope: profile_nickname
+            client-name: Kakao
+        # Kakao Provider 정보 - 수동 설정 필요
+        provider:
+          kakao:
+            authorization-uri: https://kauth.kakao.com/oauth/authorize
+            token-uri: https://kauth.kakao.com/oauth/token
+            user-info-uri: https://kapi.kakao.com/v2/user/me
+            user-name-attribute: id
 logging:
   level:
     org.springframework.security.web.csrf: TRACE
