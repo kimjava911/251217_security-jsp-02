@@ -12,7 +12,7 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 @EnableWebSecurity
-@EnableMethodSecurity // #1 : 메서드 레벨 보안 활성화 (Spring Security 6)
+@EnableMethodSecurity
 public class SecurityConfig {
 
     @Bean
@@ -44,12 +44,9 @@ public class SecurityConfig {
                     .deleteCookies("JSESSIONID")
                     .permitAll()
             )
-            // #2
             .exceptionHandling(ex -> ex
-                    // #2-1: 인증되지 않은 사용자가 보호된 리소스 접근 시
                     .authenticationEntryPoint((request, response, authException) ->
                             response.sendRedirect("/auth/login"))
-                    // #2-2: 인증은 되었지만 권한이 없을 때
                     .accessDeniedPage("/error/403")
             );
         ;

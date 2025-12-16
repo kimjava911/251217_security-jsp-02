@@ -45,7 +45,6 @@ public class MemoService {
         return memoRepository.save(memo);
     }
 
-    // #8
     @Transactional
     @PreAuthorize("#username == authentication.name")
     public void updateMemo(
@@ -55,7 +54,6 @@ public class MemoService {
         memo.setContent(content);
     }
 
-    // #9
     @Transactional
     @PreAuthorize("#username == principal.username or hasRole('ADMIN')")
     public void deleteMemo(Long id, String username) {

@@ -64,12 +64,10 @@ public class MemoController {
         return "memo/edit";
     }
 
-    // #5
     private String getAuthorName(Long memoId) {
         return memoService.getMemo(memoId).getAuthor().getUsername();
     }
 
-    // #6
     @PostMapping("/{id}/edit")
     public String update(
             @PathVariable Long id,
@@ -80,7 +78,6 @@ public class MemoController {
         return "redirect:/memo/" + id;
     }
 
-    // #7
     @PostMapping("/{id}/delete")
     public String delete(@PathVariable Long id) {
         memoService.deleteMemo(id, getAuthorName(id));
