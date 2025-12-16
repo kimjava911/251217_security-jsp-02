@@ -1,17 +1,14 @@
 package kr.java.security.service;
 
+import kr.java.security.model.entity.CustomOAuth2User;
 import kr.java.security.model.entity.UserAccount;
 import kr.java.security.model.repository.UserAccountRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.client.userinfo.DefaultOAuth2UserService;
 import org.springframework.security.oauth2.client.userinfo.OAuth2UserRequest;
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
-import org.springframework.security.oauth2.core.user.DefaultOAuth2User;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 // #4
 @Service
@@ -52,10 +49,17 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
 
         // 5. Spring Security가 사용할 OAuth2User 반환
         // DefaultOAuth2User에 우리 시스템의 권한 정보를 담아 반환
-        return new DefaultOAuth2User(
-                List.of(new SimpleGrantedAuthority(user.getRole())),
-                oauth2User.getAttributes(),
-                "id"  // GitHub의 경우 id가 name attribute
+//        return new DefaultOAuth2User(
+//                List.of(new SimpleGrantedAuthority(user.getRole())),
+//                oauth2User.getAttributes(),
+//                "id"  // GitHub의 경우 id가 name attribute
+//        );
+        // #8
+        return new CustomOAuth2User(
+                user.getId(),
+                oauth2User,
+                user.getRole(),
+                provider
         );
     }
 
