@@ -9,7 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-// #1
+
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
@@ -17,13 +17,11 @@ public class AdminService {
 
     private final UserAccountRepository userAccountRepository;
 
-    // #1-1
     @PreAuthorize("hasRole('ADMIN')")
     public List<UserAccount> getAllUsers() {
         return userAccountRepository.findAll();
     }
 
-    // #1-2
     @Transactional
     @PreAuthorize("hasRole('ADMIN')")
     public void disableUser(Long userId) {
@@ -32,7 +30,6 @@ public class AdminService {
         user.setEnabled(false);
     }
 
-    // #1-3
     @Transactional
     @PreAuthorize("hasRole('ADMIN')")
     public void enableUser(Long userId) {

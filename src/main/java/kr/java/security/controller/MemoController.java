@@ -3,6 +3,9 @@ package kr.java.security.controller;
 import kr.java.security.model.entity.Memo;
 import kr.java.security.service.MemoService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -26,19 +29,33 @@ public class MemoController {
         return "memo/list";
     }
 
+    // #1
     @GetMapping("/{id}")
-    public String detail(@PathVariable Long id, Principal principal, Model model) {
+    public String detail(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserDetails userDetails,
+            Model model) {
+
         Memo memo = memoService.getMemo(id);
 
-        boolean isOwner = memo.getAuthor().getUsername().equals(principal.getName());
+        // UserDetails에서 username 가져오기
+        String username = userDetails.getUsername();
+        boolean isOwner = memo.getAuthor().getUsername().equals(username);
 
         model.addAttribute("memo", memo);
         model.addAttribute("isOwner", isOwner);
         return "memo/detail";
     }
 
+    // #2
     @GetMapping("/new")
-    public String createForm() {
+    // import org.springframework.security.core.Authentication;
+    public String createForm(Authentication authentication, Model model) {
+        // 현재 사용자의 권한 목록 확인
+        boolean isAdmin = authentication.getAuthorities().stream()
+                .anyMatch(auth -> auth.getAuthority().equals("ROLE_ADMIN"));
+
+        model.addAttribute("isAdmin", isAdmin);
         return "memo/form";
     }
 

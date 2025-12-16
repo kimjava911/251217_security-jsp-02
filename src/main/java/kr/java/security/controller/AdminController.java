@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-// #2
 @Controller
 @RequestMapping("/admin")
 @RequiredArgsConstructor
@@ -17,7 +16,6 @@ public class AdminController {
 
     private final AdminService adminService;
 
-    // #2-1
     @GetMapping
     // import org.springframework.ui.Model;
     public String dashboard(Model model) {
@@ -26,7 +24,6 @@ public class AdminController {
         return "admin/dashboard";
     }
 
-    // #2-2
     @PostMapping("/users/{id}/toggle")
     public String toggleUserStatus(@PathVariable Long id, @RequestParam boolean enabled) {
         if (enabled) {
